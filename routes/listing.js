@@ -42,9 +42,10 @@ router.get("/:id", async (req, res) => {
 //Create Route
 router.post("/",validatelisting ,wrapAsync( async (req, res) => {
   const newListing = new Listing(req.body.listing);
+  newListing.owner = req.user._id
   await newListing.save();
   req.flash("success","New Listing Created !");
-  res.redirect("/listings");
+  res.redirect(`/listings/${newListing._id}`);
 }));
 
 //Edit Route
